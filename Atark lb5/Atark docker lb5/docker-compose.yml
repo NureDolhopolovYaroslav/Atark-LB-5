@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  water-monitoring-api:
+    build: .
+    container_name: water-monitoring-api
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./data:/app/data  # Для збереження бази даних
+    environment:
+      - DATABASE_URL=sqlite:///./data/water_monitoring.db
+    restart: unless-stopped

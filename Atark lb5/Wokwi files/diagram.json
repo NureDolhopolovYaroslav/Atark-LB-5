@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "author": "Ярослав Долгополов",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp1", "top": -4.9, "left": -14.6, "attrs": {} },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -30.1,
+      "left": -201.8,
+      "attrs": { "value": "512" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot2",
+      "top": -30.1,
+      "left": -105.8,
+      "attrs": { "value": "512" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot3",
+      "top": 65.9,
+      "left": -249.8,
+      "attrs": { "value": "512" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot4",
+      "top": 56.3,
+      "left": -144.2,
+      "attrs": { "value": "512" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -61.2,
+      "left": -5.8,
+      "attrs": { "color": "green" }
+    },
+    { "type": "wokwi-led", "id": "led2", "top": -61.2, "left": 51.8, "attrs": { "color": "red" } },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 188.6, "left": -163.2, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp1:3V3", "pot1:VCC", "red", [] ],
+    [ "esp1:3V3", "pot2:VCC", "red", [] ],
+    [ "esp1:3V3", "pot3:VCC", "red", [] ],
+    [ "esp1:3V3", "pot4:VCC", "red", [] ],
+    [ "esp1:GND", "pot1:GND", "black", [] ],
+    [ "esp1:GND", "pot2:GND", "black", [] ],
+    [ "esp1:GND", "pot3:GND", "black", [] ],
+    [ "esp1:GND", "pot4:GND", "black", [] ],
+    [ "pot1:SIG", "esp1:34", "green", [] ],
+    [ "pot2:SIG", "esp1:35", "green", [] ],
+    [ "pot3:SIG", "esp1:32", "green", [] ],
+    [ "pot4:SIG", "esp1:33", "green", [] ],
+    [ "esp1:25", "led1:A", "green", [] ],
+    [ "esp1:GND", "led1:K", "black", [] ],
+    [ "esp1:26", "led2:A", "red", [] ],
+    [ "esp1:GND", "led2:K", "black", [] ],
+    [ "esp1:15", "btn1:1.l", "green", [] ],
+    [ "btn1:2.r", "esp1:GND", "black", [] ],
+    [ "esp1:GND.1", "pot4:GND", "black", [ "h0" ] ],
+    [ "esp1:GND.1", "pot3:GND", "black", [ "h0" ] ],
+    [ "esp1:GND.1", "pot2:GND", "black", [ "h0" ] ],
+    [ "esp1:GND.1", "pot1:GND", "black", [ "h0" ] ],
+    [ "esp1:GND.1", "led2:A", "black", [ "h0" ] ],
+    [ "esp1:GND.1", "led1:A", "black", [ "h0" ] ],
+    [ "esp1:GND.1", "btn1:2.l", "black", [ "h0" ] ],
+    [ "esp1:D25", "led1:C", "green", [ "h0" ] ],
+    [ "esp1:D26", "led2:C", "green", [ "h0" ] ],
+    [ "pot1:SIG", "esp1:D34", "green", [ "v0" ] ],
+    [ "pot2:SIG", "esp1:D35", "green", [ "v0" ] ],
+    [ "pot3:SIG", "esp1:D32", "green", [ "v0" ] ],
+    [ "pot4:SIG", "esp1:D33", "green", [ "v0" ] ],
+    [ "esp1:D15", "btn1:1.l", "green", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
